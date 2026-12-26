@@ -30,6 +30,30 @@ fn stdin_and_flags() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 #[test]
+fn definition_lists_can_be_disabled_independently() -> Result<(), Box<dyn std::error::Error>> {
+    let input = b"Orbit\n: A path around a **star**.\n\n- [x] Done\n\nNote[^1]\n\n[^1]: Source\n";
+    for disabled in [false, true] {
+        let mut args = vec!["--fragment"];
+        if disabled {
+            args.push("--no-definition-lists");
+        }
+        let result = cli(&args, input)?;
+        assert!(result.status.success());
+        let html = String::from_utf8(result.stdout)?;
+        if disabled {
+            assert!(!html.contains("<dl>"));
+            assert!(html.contains(": A path"));
+        } else {
+            assert!(html.contains("<dl>"));
+            assert!(html.contains("<dt>Orbit</dt>"));
+            assert!(html.contains("<dd>A path around a <strong>star</strong>.</dd>"));
+        }
+        assert!(html.contains("type=\"checkbox\""));
+        assert!(html.contains("footnote-reference"));
+    }
+    Ok(())
+}
+#[test]
 fn errors() -> Result<(), Box<dyn std::error::Error>> {
     assert!(
         !cli(&["/definitely-missing-textscribe.md"], b"")?

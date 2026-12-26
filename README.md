@@ -18,8 +18,16 @@ Diagnostics and `--verbose` byte counts go to stderr. Broken pipes exit cleanly.
 HTML defaults to a complete responsive document with an automatic light/dark
 theme. Use `--fragment` for just the body. Fenced code gets escaped text and
 language classes; no JavaScript or syntax-highlighting runtime is included.
-Tables, strikethrough, task lists, and footnotes default on; disable them with
-`--no-tables`, `--no-strikethrough`, `--no-tasklists`, or `--no-footnotes`.
+Tables, strikethrough, task lists, footnotes, and definition lists are enabled
+by default. Disable them individually with `--no-tables`, `--no-strikethrough`,
+`--no-tasklists`, `--no-footnotes`, or `--no-definition-lists`.
+
+To define a term, put its description on the next line after a colon and a space.
+
+```markdown
+Orbit
+: A path around a **star**.
+```
 
 `--embed-resources` (alias `--standalone`) embeds local Markdown images as data
 URLs. Paths resolve against the input's parent, or the working directory for

@@ -32,7 +32,8 @@ impl Default for Options {
             parser: ParserOptions::ENABLE_TABLES
                 | ParserOptions::ENABLE_STRIKETHROUGH
                 | ParserOptions::ENABLE_TASKLISTS
-                | ParserOptions::ENABLE_FOOTNOTES,
+                | ParserOptions::ENABLE_FOOTNOTES
+                | ParserOptions::ENABLE_DEFINITION_LIST,
         }
     }
 }
