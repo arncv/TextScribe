@@ -52,6 +52,8 @@ struct Args {
     no_tasklists: bool,
     #[arg(long)]
     no_footnotes: bool,
+    #[arg(long)]
+    no_definition_lists: bool,
     /// Copy HTML using wl-copy (Wayland) or xclip (X11)
     #[arg(long)]
     clipboard: bool,
@@ -97,6 +99,10 @@ fn run(args: Args) -> Result<()> {
         (args.no_strikethrough, ParserOptions::ENABLE_STRIKETHROUGH),
         (args.no_tasklists, ParserOptions::ENABLE_TASKLISTS),
         (args.no_footnotes, ParserOptions::ENABLE_FOOTNOTES),
+        (
+            args.no_definition_lists,
+            ParserOptions::ENABLE_DEFINITION_LIST,
+        ),
     ] {
         options.parser.set(flag, !disabled);
     }
